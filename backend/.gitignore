@@ -1,0 +1,14 @@
+
+# Python virtual environment
+venv/
+__pycache__/
+
+# Flutter build files
+build/
+.dart_tool/
+.pub/
+
+# IDE/OS files
+*.log
+*.tmp
+.DS_Store

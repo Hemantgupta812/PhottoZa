@@ -1,0 +1,21 @@
+# Python 3.9 ka base image istemal karein
+FROM python:3.9-slim
+
+# Environment variable set karein taaki Python output seedhe terminal me aaye
+ENV PYTHONUNBUFFERED True
+
+# Working directory set karein
+WORKDIR /app
+
+# Requirements file copy karein aur dependencies install karein
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Poora project code copy karein
+COPY . .
+
+# Container ko port 8080 par expose karein
+EXPOSE 8080
+
+# Gunicorn server ka istemal karke app ko start karein
+CMD exec gunicorn --bind :8080 --workers 1 --threads 8 --timeout 0 app:app
